@@ -1,5 +1,6 @@
 const provedorModels = require('../Models/provedorModels'); // Importar el modelo de proveedores
 
+
 // Controlador para obtener todos los proveedores
 const getTodosProvedores = async (req, res) => {
     
@@ -9,10 +10,7 @@ const getTodosProvedores = async (req, res) => {
     } catch (error) {
         console.error('Error al obtener proveedores:', error);
         res.status(500).json({ error: 'Error al obtener proveedores' }); // Enviar un error si ocurre algún problema
-    } finally {
-        // Aquí podrías cerrar la conexión si fuera necesario, pero en este caso no es necesario ya que estamos usando un pool de conexiones
-       pool.realeaseConnection(); // Liberar la conexión después de usarla
-    }
+    } 
 }
 
 // Controlador para obtener un proveedor por su ID
@@ -30,10 +28,7 @@ const getPrvedorPorId = async (req, res) => {
         console.error('Error al obtener proveedor:', error);
         res.status(500).json({ error: 'Error al obtener proveedor' }); // Enviar un error si ocurre algún problema
     }
-    finally {
-        // Aquí podrías cerrar la conexión si fuera necesario, pero en este caso no es necesario ya que estamos usando un pool de conexiones
-        pool.releaseConnection(); // Liberar la conexión después de usarla
-    }
+    
 }
 
 // Controlador para crear un nuevo proveedor
@@ -47,10 +42,7 @@ const crearProvedor = async (req, res) => {
         console.error('Error al crear proveedor:', error);
         res.status(500).json({ error: 'Error al crear proveedor' }); // Enviar un error si ocurre algún problema
     }
-    finally {
-        // Aquí podrías cerrar la conexión si fuera necesario, pero en este caso no es necesario ya que estamos usando un pool de conexiones
-        pool.releaseConnection(); // Liberar la conexión después de usarla
-    }   
+    
 }
 
 // Controlador para actualizar un proveedor existente
@@ -68,10 +60,7 @@ const actualizarProvedor = async (req, res) => {
         console.error('Error al actualizar proveedor:', error);
         res.status(500).json({ error: 'Error al actualizar proveedor' }); // Enviar un error si ocurre algún problema
     }
-    finally {
-        // Aquí podrías cerrar la conexión si fuera necesario, pero en este caso no es necesario ya que estamos usando un pool de conexiones
-        pool.releaseConnection(); // Liberar la conexión después de usarla
-    }
+    
 }
 
 // Controlador para eliminar un proveedor por su ID
@@ -88,10 +77,13 @@ const eliminarProvedor = async (req, res) => {
         console.error('Error al eliminar proveedor:', error);
         res.status(500).json({ error: 'Error al eliminar proveedor' }); // Enviar un error si ocurre algún problema
     }
-    finally {
-        // Aquí podrías cerrar la conexión si fuera necesario, pero en este caso no es necesario ya que estamos usando un pool de conexiones
-        pool.releaseConnection(); // Liberar la conexión después de usarla
-    }
+    
 }
 
-module.exports = {getTodosProvedores, getPrvedorPorId, crearProvedor, actualizarProvedor, eliminarProvedor}; // Exportar los controladores para su uso en las rutas
+module.exports = {
+    getTodosProvedores, 
+    getPrvedorPorId, 
+    crearProvedor, 
+    actualizarProvedor, 
+    eliminarProvedor
+}; // Exportar los controladores para su uso en las rutas
